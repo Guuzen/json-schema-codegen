@@ -117,6 +117,12 @@ final readonly class SchemaParser
 
         $default = array_key_exists('default', $node) ? new DefaultValue($node['default']) : null;
 
+        $extensions = array_filter(
+            $node,
+            static fn(string $keyword): bool => str_starts_with($keyword, 'x-'),
+            ARRAY_FILTER_USE_KEY,
+        );
+
         return new Schema(
             type: $type,
             required: $required,
@@ -136,6 +142,7 @@ final readonly class SchemaParser
             default: $default,
             format: $format,
             pattern: $pattern,
+            extensions: $extensions,
         );
     }
 }

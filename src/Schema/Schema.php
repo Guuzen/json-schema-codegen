@@ -21,6 +21,7 @@ final readonly class Schema
      * @param array<string, Schema>|null       $properties
      * @param list<Schema>|null                $anyOf
      * @param list<string|int>|null            $enum
+     * @param array<string, mixed>             $extensions custom "x-*" keywords with their raw values
      */
     public function __construct(
         public SchemaType|array|null $type = null,
@@ -41,6 +42,7 @@ final readonly class Schema
         public ?DefaultValue $default = null,
         public ?string $format = null,
         public ?string $pattern = null,
+        public array $extensions = [],
     )
     {
     }
